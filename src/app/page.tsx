@@ -50,29 +50,40 @@ export default async function HomePage() {
               Live Domains from MongoDB ({dbDomains.length})
             </h2>
             <div className="grid gap-2 sm:grid-cols-2">
-              {dbDomains.map((d) => (
-                <div
-                  key={d.domain}
-                  className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 text-xs"
-                >
-                  <div className="font-mono font-bold text-slate-900">
-                    {d.domain}
-                    {d.verifyPath ? (
-                      <span className="text-blue-600">{d.verifyPath}</span>
-                    ) : null}
-                  </div>
-                  <div className="mt-0.5 text-slate-600">
-                    {d.title} · {d.categorySlug} ({d.verifyTemplate})
-                  </div>
-                </div>
-              ))}
+              {dbDomains.map((d) => {
+                const path = d.verifyPath
+                  ? d.verifyPath.startsWith("/")
+                    ? d.verifyPath
+                    : `/${d.verifyPath}`
+                  : "";
+                const href = `https://${d.domain}${path}`;
+                return (
+                  <a
+                    key={d.domain}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 text-xs transition hover:border-emerald-400 hover:bg-emerald-50"
+                  >
+                    <div className="font-mono font-bold text-slate-900">
+                      {d.domain}
+                      {d.verifyPath ? (
+                        <span className="text-blue-600">{d.verifyPath}</span>
+                      ) : null}
+                    </div>
+                    <div className="mt-0.5 text-slate-600">
+                      {d.title} · {d.categorySlug} ({d.verifyTemplate})
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}
 
         <div className="mt-6">
           <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-            Local Preview Routes
+            Local Preview Routes ({DOMAIN_SERVICES.length})
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {DOMAIN_SERVICES.map((service) => (

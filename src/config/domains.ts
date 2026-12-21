@@ -7,7 +7,7 @@
  * ============================================================
  */
 
-export type VerifyServiceKey = "albania" | "australia";
+export type VerifyServiceKey = "albania" | "andorra" | "armenia" | "australia";
 
 export interface DomainServiceConfig {
   key: VerifyServiceKey;
@@ -28,6 +28,20 @@ export const DOMAIN_SERVICES: DomainServiceConfig[] = [
     categorySlug: "albania",
     title: "Albania e-Visa Verification",
     route: "/verify/albania",
+  },
+  {
+    key: "andorra",
+    domain: "andorra-verify.example.com",
+    categorySlug: "andorra",
+    title: "Andorra e-Visa Verification",
+    route: "/verify/andorra",
+  },
+  {
+    key: "armenia",
+    domain: "armenia-verify.example.com",
+    categorySlug: "armenia",
+    title: "Armenia e-Visa Verification",
+    route: "/verify/armenia",
   },
   {
     key: "australia",

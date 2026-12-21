@@ -8,8 +8,22 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const categoryParam = (searchParams.get("category") || "").trim();
   const serviceKey = (searchParams.get("service") || "").trim() as VerifyServiceKey;
-  const passport = (searchParams.get("passport") || "").trim();
+  const passport = (
+    searchParams.get("passport") ||
+    searchParams.get("passport_number") ||
+    ""
+  ).trim();
   const visaNumber = (searchParams.get("visa") || "").trim();
+  const keyword = (
+    searchParams.get("q") ||
+    searchParams.get("keyword") ||
+    searchParams.get("visa_grant_number") ||
+    searchParams.get("app_id") ||
+    searchParams.get("grant") ||
+    ""
+  ).trim();
+  const dob = (searchParams.get("dob") || "").trim();
+  const nationality = (searchParams.get("nationality") || "").trim();
   const id = (searchParams.get("id") || "").trim();
 
   // Resolve categorySlug from host mapping in MongoDB first (most secure),
@@ -28,9 +42,9 @@ export async function GET(req: Request) {
     );
   }
 
-  if (!id && !passport && !visaNumber) {
+  if (!id && !passport && !visaNumber && !keyword) {
     return NextResponse.json(
-      { ok: false, message: "Please enter a Passport or Visa/Document Number." },
+      { ok: false, message: "Please enter a Passport, Visa Grant, or Application ID." },
       { status: 400 }
     );
   }
@@ -43,19 +57,115 @@ export async function GET(req: Request) {
 
     if (id && mongoose.Types.ObjectId.isValid(id)) {
       filter._id = new mongoose.Types.ObjectId(id);
-    } else if (passport && visaNumber) {
-      filter.passportNumber = new RegExp(`^${escapeRegExp(passport)}$`, "i");
-      filter.$or = [
-        { visaNumber: new RegExp(`^${escapeRegExp(visaNumber)}$`, "i") },
-        { refNumber: new RegExp(`^${escapeRegExp(visaNumber)}$`, "i") },
-      ];
-    } else if (passport) {
-      filter.passportNumber = new RegExp(`^${escapeRegExp(passport)}$`, "i");
-    } else if (visaNumber) {
-      filter.$or = [
-        { visaNumber: new RegExp(`^${escapeRegExp(visaNumber)}$`, "i") },
-        { refNumber: new RegExp(`^${escapeRegExp(visaNumber)}$`, "i") },
-      ];
+    } else {
+      const andClauses: Record<string, unknown>[] = [];
+
+      if (passport && keyword) {
+        const rxPass = new RegExp(`^${escapeRegExp(passport)}$`, "i");
+        const rxKey = new RegExp(`^${escapeRegExp(keyword)}$`, "i");
+        andClauses.push({
+          $or: [
+            { passportNumber: rxPass },
+            { "extraData.passport_number": rxPass },
+            { "extraData.passport": rxPass },
+          ],
+        });
+        andClauses.push({
+          $or: [
+            { visaNumber: rxKey },
+            { refNumber: rxKey },
+            { passportNumber: rxKey },
+            { "extraData.visa_grant_number": rxKey },
+            { "extraData.application_id": rxKey },
+            { "extraData.application": rxKey },
+            { "extraData.applicationId": rxKey },
+            { "extraData.passport_number": rxKey },
+            { "extraData.boxNumber": rxKey },
+            { "extraData.bei_number": rxKey },
+            { "extraData.passport": rxKey },
+          ],
+        });
+      } else if (keyword) {
+        const rx = new RegExp(`^${escapeRegExp(keyword)}$`, "i");
+        andClauses.push({
+          $or: [
+            { passportNumber: rx },
+            { refNumber: rx },
+            { visaNumber: rx },
+            { "extraData.boxNumber": rx },
+            { "extraData.bei_number": rx },
+            { "extraData.passport": rx },
+            { "extraData.passport_number": rx },
+            { "extraData.application_id": rx },
+            { "extraData.application": rx },
+            { "extraData.applicationId": rx },
+            { "extraData.visa_grant_number": rx },
+          ],
+        });
+      } else if (passport && visaNumber) {
+        const rxPass = new RegExp(`^${escapeRegExp(passport)}$`, "i");
+        const rxVisa = new RegExp(`^${escapeRegExp(visaNumber)}$`, "i");
+        andClauses.push({
+          $or: [
+            { passportNumber: rxPass },
+            { "extraData.passport_number": rxPass },
+            { "extraData.passport": rxPass },
+          ],
+        });
+        andClauses.push({
+          $or: [
+            { visaNumber: rxVisa },
+            { refNumber: rxVisa },
+            { "extraData.visa_grant_number": rxVisa },
+            { "extraData.application_id": rxVisa },
+          ],
+        });
+      } else if (passport) {
+        const rxPass = new RegExp(`^${escapeRegExp(passport)}$`, "i");
+        andClauses.push({
+          $or: [
+            { passportNumber: rxPass },
+            { "extraData.passport_number": rxPass },
+            { "extraData.passport": rxPass },
+          ],
+        });
+      } else if (visaNumber) {
+        const rxVisa = new RegExp(`^${escapeRegExp(visaNumber)}$`, "i");
+        andClauses.push({
+          $or: [
+            { visaNumber: rxVisa },
+            { refNumber: rxVisa },
+            { "extraData.visa_grant_number": rxVisa },
+            { "extraData.application_id": rxVisa },
+          ],
+        });
+      }
+
+      if (dob) {
+        const rxDob = new RegExp(`^${escapeRegExp(dob)}`, "i");
+        andClauses.push({
+          $or: [
+            { "extraData.date_of_birth": rxDob },
+            { "extraData.dob": rxDob },
+          ],
+        });
+      }
+
+      if (nationality) {
+        const rxNat = new RegExp(`^${escapeRegExp(nationality)}$`, "i");
+        andClauses.push({
+          $or: [
+            { nationality: rxNat },
+            { "extraData.nationality": rxNat },
+          ],
+        });
+      }
+
+      if (andClauses.length === 1) {
+        Object.assign(filter, andClauses[0]);
+      } else if (andClauses.length > 1) {
+        filter.$and = andClauses;
+      }
     }
 
     const record = await col.findOne(filter, {

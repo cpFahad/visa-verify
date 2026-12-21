@@ -2,7 +2,13 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { getServiceByHost, normalizeHost } from "@/config/domains";
 
-export type VerifyTemplateKey = "auto" | "albania" | "australia" | "generic";
+export type VerifyTemplateKey =
+  | "auto"
+  | "albania"
+  | "andorra"
+  | "armenia"
+  | "australia"
+  | "generic";
 
 export interface ResolvedDomain {
   domain: string;
@@ -24,6 +30,8 @@ const hostCache = new Map<string, CacheEntry>();
 const VALID_TEMPLATES = new Set<VerifyTemplateKey>([
   "auto",
   "albania",
+  "andorra",
+  "armenia",
   "australia",
   "generic",
 ]);
