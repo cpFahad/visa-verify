@@ -8,6 +8,40 @@ export type VerifyTemplateKey =
   | "andorra"
   | "armenia"
   | "australia"
+  | "australia-immi"
+  | "australiarts"
+  | "belarus-work-permit"
+  | "bmet-card"
+  | "bydo-certificate"
+  | "certificate"
+  | "cyprus-permit"
+  | "cyprus-residence"
+  | "denmark-permit"
+  | "dubai"
+  | "edbmauritius"
+  | "fiji-visa"
+  | "fiji-immi"
+  | "fiji-immi2"
+  | "italy"
+  | "jordan"
+  | "kyrgyzstan"
+  | "kuwait"
+  | "macedonia"
+  | "malaysia"
+  | "maldives"
+  | "ministry-work-verify"
+  | "moldova"
+  | "moldova-probasi"
+  | "montenegro"
+  | "morocco"
+  | "norway"
+  | "portugal"
+  | "romania"
+  | "serbia-evisa"
+  | "social-security"
+  | "thai-evisa"
+  | "transguard"
+  | "us-bangla"
   | "generic";
 
 export interface ResolvedDomain {
@@ -33,6 +67,40 @@ const VALID_TEMPLATES = new Set<VerifyTemplateKey>([
   "andorra",
   "armenia",
   "australia",
+  "australia-immi",
+  "australiarts",
+  "belarus-work-permit",
+  "bmet-card",
+  "bydo-certificate",
+  "certificate",
+  "cyprus-permit",
+  "cyprus-residence",
+  "denmark-permit",
+  "dubai",
+  "edbmauritius",
+  "fiji-visa",
+  "fiji-immi",
+  "fiji-immi2",
+  "italy",
+  "jordan",
+  "kyrgyzstan",
+  "kuwait",
+  "macedonia",
+  "malaysia",
+  "maldives",
+  "ministry-work-verify",
+  "moldova",
+  "moldova-probasi",
+  "montenegro",
+  "morocco",
+  "norway",
+  "portugal",
+  "romania",
+  "serbia-evisa",
+  "social-security",
+  "thai-evisa",
+  "transguard",
+  "us-bangla",
   "generic",
 ]);
 

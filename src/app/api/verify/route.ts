@@ -14,6 +14,7 @@ export async function GET(req: Request) {
     ""
   ).trim();
   const visaNumber = (searchParams.get("visa") || "").trim();
+  const vln = (searchParams.get("vln") || "").trim();
   const keyword = (
     searchParams.get("q") ||
     searchParams.get("keyword") ||
@@ -42,9 +43,9 @@ export async function GET(req: Request) {
     );
   }
 
-  if (!id && !passport && !visaNumber && !keyword) {
+  if (!id && !passport && !visaNumber && !keyword && !vln) {
     return NextResponse.json(
-      { ok: false, message: "Please enter a Passport, Visa Grant, or Application ID." },
+      { ok: false, message: "Please enter a VLN, Passport, Visa Grant, or Application ID." },
       { status: 400 }
     );
   }
@@ -59,6 +60,20 @@ export async function GET(req: Request) {
       filter._id = new mongoose.Types.ObjectId(id);
     } else {
       const andClauses: Record<string, unknown>[] = [];
+
+      if (vln) {
+        const rxVln = new RegExp(`^${escapeRegExp(vln)}$`, "i");
+        andClauses.push({
+          $or: [
+            { "extraData.vln_number": rxVln },
+            { "extraData.vlnNumber": rxVln },
+            { visaNumber: rxVln },
+            { refNumber: rxVln },
+            { passportNumber: rxVln },
+            { "extraData.application_id": rxVln },
+          ],
+        });
+      }
 
       if (passport && keyword) {
         const rxPass = new RegExp(`^${escapeRegExp(passport)}$`, "i");
@@ -79,8 +94,46 @@ export async function GET(req: Request) {
             { "extraData.application_id": rxKey },
             { "extraData.application": rxKey },
             { "extraData.applicationId": rxKey },
+            { "extraData.application_no": rxKey },
+            { "extraData.id_no": rxKey },
+            { "extraData.job_reference_no": rxKey },
+            { "extraData.unp": rxKey },
+            { "extraData.clearance_id": rxKey },
+            { "extraData.bmet_id": rxKey },
+            { "extraData.reg_no": rxKey },
+            { "extraData.serial_no": rxKey },
+            { "extraData.certificate_number": rxKey },
+            { "extraData.mp_no": rxKey },
+            { "extraData.ref_no": rxKey },
+            { "extraData.file_no": rxKey },
+            { "extraData.entry_permit_no": rxKey },
+            { "extraData.uid_no": rxKey },
+            { "extraData.passport_no": rxKey },
             { "extraData.passport_number": rxKey },
             { "extraData.boxNumber": rxKey },
+            { "extraData.bxNumber": rxKey },
+            { "extraData.wpNumber": rxKey },
+            { "extraData.wp_number": rxKey },
+            { "extraData.permit_number": rxKey },
+            { "extraData.permit_no": rxKey },
+            { "extraData.decision_number": rxKey },
+            { "extraData.sticker_number": rxKey },
+            { "extraData.document_number": rxKey },
+            { "extraData.requester_idnp": rxKey },
+            { "extraData.idnp": rxKey },
+            { "extraData.identity_number": rxKey },
+            { "extraData.evisa_no": rxKey },
+            { "extraData.bookingRef": rxKey },
+            { "extraData.pnr": rxKey },
+            { "extraData.transaction_ref": rxKey },
+            { "extraData.epayment_no": rxKey },
+            { "extraData.reference_no": rxKey },
+            { "extraData.visa_number": rxKey },
+            { "extraData.travel_doc_no": rxKey },
+            { "extraData.referenceNumber": rxKey },
+            { "extraData.basicApprovalRef": rxKey },
+            { "extraData.licenseVDRRef": rxKey },
+            { "extraData.workers.document": rxKey },
             { "extraData.bei_number": rxKey },
             { "extraData.passport": rxKey },
           ],
@@ -93,12 +146,50 @@ export async function GET(req: Request) {
             { refNumber: rx },
             { visaNumber: rx },
             { "extraData.boxNumber": rx },
+            { "extraData.bxNumber": rx },
+            { "extraData.wpNumber": rx },
+            { "extraData.wp_number": rx },
+            { "extraData.permit_number": rx },
+            { "extraData.permit_no": rx },
+            { "extraData.decision_number": rx },
+            { "extraData.sticker_number": rx },
+            { "extraData.document_number": rx },
+            { "extraData.requester_idnp": rx },
+            { "extraData.idnp": rx },
+            { "extraData.identity_number": rx },
+            { "extraData.evisa_no": rx },
+            { "extraData.bookingRef": rx },
+            { "extraData.pnr": rx },
+            { "extraData.transaction_ref": rx },
+            { "extraData.epayment_no": rx },
+            { "extraData.reference_no": rx },
+            { "extraData.visa_number": rx },
+            { "extraData.travel_doc_no": rx },
+            { "extraData.referenceNumber": rx },
+            { "extraData.basicApprovalRef": rx },
+            { "extraData.licenseVDRRef": rx },
+            { "extraData.workers.document": rx },
             { "extraData.bei_number": rx },
             { "extraData.passport": rx },
             { "extraData.passport_number": rx },
             { "extraData.application_id": rx },
             { "extraData.application": rx },
             { "extraData.applicationId": rx },
+            { "extraData.application_no": rx },
+            { "extraData.id_no": rx },
+            { "extraData.job_reference_no": rx },
+            { "extraData.unp": rx },
+            { "extraData.clearance_id": rx },
+            { "extraData.bmet_id": rx },
+            { "extraData.reg_no": rx },
+            { "extraData.serial_no": rx },
+            { "extraData.certificate_number": rx },
+            { "extraData.mp_no": rx },
+            { "extraData.ref_no": rx },
+            { "extraData.file_no": rx },
+            { "extraData.entry_permit_no": rx },
+            { "extraData.uid_no": rx },
+            { "extraData.passport_no": rx },
             { "extraData.visa_grant_number": rx },
           ],
         });
@@ -118,6 +209,7 @@ export async function GET(req: Request) {
             { refNumber: rxVisa },
             { "extraData.visa_grant_number": rxVisa },
             { "extraData.application_id": rxVisa },
+            { "extraData.certificate_number": rxVisa },
           ],
         });
       } else if (passport) {
@@ -137,6 +229,7 @@ export async function GET(req: Request) {
             { refNumber: rxVisa },
             { "extraData.visa_grant_number": rxVisa },
             { "extraData.application_id": rxVisa },
+            { "extraData.certificate_number": rxVisa },
           ],
         });
       }

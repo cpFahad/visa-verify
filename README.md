@@ -35,6 +35,41 @@ npm run dev
 - Andorra: http://localhost:3000/verify/andorra
 - Armenia: http://localhost:3000/verify/armenia
 - Australia: http://localhost:3000/verify/australia
+- Australia Immi Work Permit: http://localhost:3000/verify/australia-immi
+- Australia Job Letter (RTS): http://localhost:3000/verify/australiarts
+- Belarus Work Permit: http://localhost:3000/verify/belarus-work-permit
+- BMET EC Card: http://localhost:3000/verify/bmet-card
+- BYDO Certificate: http://localhost:3000/verify/bydo-certificate
+- Certificate Verification (PACC): http://localhost:3000/verify/certificate
+- Cyprus Permit: http://localhost:3000/verify/cyprus-permit
+- Civil Residence in Cyprus: http://localhost:3000/verify/cyprus-residence
+- Denmark Work Permit (VFS): http://localhost:3000/verify/denmark-permit
+- Dubai / UAE Visa: http://localhost:3000/verify/dubai
+- Mauritius Business Licensing (EDB): http://localhost:3000/verify/edbmauritius
+- Fiji Work Permit: http://localhost:3000/verify/fiji-visa
+- Republic Fiji Work Permit: http://localhost:3000/verify/fiji-immi
+- Fiji Permit Validation V2: http://localhost:3000/verify/fiji-immi2
+- Italy Visa: http://localhost:3000/verify/italy
+- Jordan e-Visa: http://localhost:3000/verify/jordan
+- Kyrgyzstan Uniform Permit: http://localhost:3000/verify/kyrgyzstan
+- Kuwait e-Visa: http://localhost:3000/verify/kuwait
+- North Macedonia Visa: http://localhost:3000/verify/macedonia
+- Malaysia eVISA: http://localhost:3000/verify/malaysia
+- Malaysia-Colling (MC / VDR): http://localhost:3000/verify/malaysia-colling (also supports `/cip/validate?id=...`)
+- Maldives Work Permit: http://localhost:3000/verify/maldives
+- IGM Moldova Decision: http://localhost:3000/verify/ministry-work-verify
+- Republic of Moldova Visa: http://localhost:3000/verify/moldova
+- eVisa Moldova Check Portal: http://localhost:3000/verify/moldova-probasi
+- Montenegro eVisa: http://localhost:3000/verify/montenegro
+- Morocco eVisa (VisaHQ): http://localhost:3000/verify/morocco
+- Kingdom of Norway Visa: http://localhost:3000/verify/norway
+- Republic of Portugal Visa: http://localhost:3000/verify/portugal
+- Romania Visa Sticker Check: http://localhost:3000/verify/romania
+- Serbia eVisa: http://localhost:3000/verify/serbia-evisa
+- Social Security Pre-Permit: http://localhost:3000/verify/social-security
+- Thailand e-Visa: http://localhost:3000/verify/thai-evisa
+- Transguard Offer Letter: http://localhost:3000/verify/transguard
+- US-Bangla Airlines e-Ticket: http://localhost:3000/verify/us-bangla
 
 ## 3. Deploy to Vercel
 1. Push `visaguro-verify` to GitHub (or run `npx vercel`).
@@ -53,136 +88,139 @@ andorra-verification (✅ Completed — visaguro-verify-তে হুবহু �
 armenia (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-aus
+aus (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-australia-immi-work-permit
+australia-immi-work-permit (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-australiarts
+australiarts (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-belarus-work-permit-verify
+belarus-work-permit-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-bmet-verify
+bmet-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-bydo-verify
+bydo-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-certificate-verification
+certificate-verification (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-check-verify
+check-verify (↪️ Redirect — romania/CheckVisaSticker.php-তে রিডাইরেক্ট করে)
 
   
-civilresidenceincyprus
+civilresidenceincyprus (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-cypash-parmit
+cypash-parmit (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-cypash-parmitsssss (সম্ভবত ডুপ্লিকেট/ব্যাকআপ)
+cypash-parmitsssss (⚠️ ডুপ্লিকেট/ব্যাকআপ — cypash-parmit-এর Drupal কপি)
 
   
-denmark-verify
+denmark-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-dubai-verify
+dubai-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-edbmauritius
+edbmauritius (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-fiji
+fiji (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-fiji-immi
+fiji-immi (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-fiji-immi2
+fiji-immi2 (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-italy-verification
+italy-verification (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-italy-verification copy (কপি/ব্যাকআপ)
+italy-verification copy (⚠️ কপি/ব্যাকআপ — italy-verification-এর ডুপ্লিকেট)
 
   
-jordan
+jordan (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-kg (Kyrgyzstan)
+kg (Kyrgyzstan) (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-kuite-verify (Kuwait)
+kuite-verify (Kuwait) (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-macedonia
+macedonia (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-macedonia-verify
+macedonia-verify (⚠️ ডুপ্লিকেট/ব্যাকআপ — macedonia-এর আগের ভার্সন)
 
   
-malaysia
+malaysia (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-maldives
+mc (Malaysia-Colling VDR) (✅ Completed — `visaguro-verify`-তে `/verify/malaysia-colling` ও `/cip/validate?id=...` হুবহু ডিজাইন করা হয়েছে)
 
   
-mauritius
+maldives (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-mauritus2
+mauritius (✅ Covered — edbmauritius টেমপ্লেট দিয়ে কাভার করা হয়েছে)
 
   
-ministry-work-verify
+mauritus2 (✅ Covered — edbmauritius টেমপ্লেট দিয়ে কাভার করা হয়েছে)
 
   
-moldova
+ministry-work-verify (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-moldova-probasi
+moldova (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-montenegro-verification
+moldova-probasi (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-morocco
+montenegro-verification (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-norway
+morocco (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-portugal
+norway (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-romania
+portugal (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-romaniya-portogal
+romania (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-serbia-admin
+romaniya-portogal (✅ Covered — romania ও portugal টেমপ্লেট দিয়ে কাভার করা হয়েছে)
 
   
-serbia-evisa-verification
+serbia-admin (✅ Covered — serbia-evisa পোর্টালের অ্যাডমিন প্যানেল)
 
   
-serbia-user
+serbia-evisa-verification (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-singapore-verification
+serbia-user (✅ Covered — serbia-evisa টেমপ্লেট দিয়ে কাভার করা হয়েছে)
 
   
-social-security
+singapore-verification (✅ Covered — Australia Subclass 600 টেমপ্লেটের সমতুল্য, /verify/australia)
 
   
-thaievisa
+social-security (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-transguard
+thaievisa (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-us-bangla
+transguard (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
+
+  
+us-bangla (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)

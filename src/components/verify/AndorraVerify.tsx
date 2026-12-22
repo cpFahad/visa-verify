@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { hasValue } from "@/lib/field-utils";
 import { useSearchParams } from "next/navigation";
 
 interface VerifyRecord {
@@ -1305,7 +1306,7 @@ function AndorraVerifyInner({
                   )}
 
                   <div className="and-profile-main-info">
-                    <h3>{(fullName || "-").toUpperCase()}</h3>
+                    {hasValue(fullName) && <h3>{fullName.toUpperCase()}</h3>}
                     <div
                       style={{
                         fontSize: "14.5px",
@@ -1313,62 +1314,53 @@ function AndorraVerifyInner({
                         fontWeight: 600,
                       }}
                     >
-                      Passport No:{" "}
-                      <strong style={{ color: "#0b2545" }}>
-                        {passportNumber || "-"}
-                      </strong>{" "}
-                      | Nationality:{" "}
-                      <strong>{(recNationality || "-").toUpperCase()}</strong>
+                      {hasValue(passportNumber) && (
+                        <>
+                          Passport No:{" "}
+                          <strong style={{ color: "#0b2545" }}>
+                            {passportNumber}
+                          </strong>
+                        </>
+                      )}
+                      {hasValue(passportNumber) && hasValue(recNationality) ? " | " : ""}
+                      {hasValue(recNationality) && (
+                        <>
+                          Nationality:{" "}
+                          <strong>{recNationality.toUpperCase()}</strong>
+                        </>
+                      )}
                     </div>
                     <div className="and-profile-meta-tags">
-                      <span className="and-meta-tag">
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#2563eb"
-                          strokeWidth="2.2"
-                          aria-hidden="true"
-                        >
-                          <rect x="4" y="2" width="16" height="20" rx="2" />
-                          <circle cx="12" cy="10" r="3" />
-                          <path d="M8 17h8" />
-                        </svg>
-                        Travel Doc: {passportNumber || "-"}
-                      </span>
-                      <span className="and-meta-tag">
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#2563eb"
-                          strokeWidth="2.2"
-                          aria-hidden="true"
-                        >
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-                          <path d="M14 2v6h6" />
-                          <path d="M8 13h8M8 17h5" />
-                        </svg>
-                        Grant No: {visaGrantNumber || "-"}
-                      </span>
-                      <span className="and-meta-tag">
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#2563eb"
-                          strokeWidth="2.2"
-                          aria-hidden="true"
-                        >
-                          <rect x="2" y="5" width="20" height="14" rx="2" />
-                          <circle cx="8" cy="12" r="2" />
-                          <path d="M14 10h4M14 14h4" />
-                        </svg>
-                        App ID: {applicationId || "-"}
-                      </span>
+                      {hasValue(passportNumber) && (
+                        <span className="and-meta-tag">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" aria-hidden="true">
+                            <rect x="4" y="2" width="16" height="20" rx="2" />
+                            <circle cx="12" cy="10" r="3" />
+                            <path d="M8 17h8" />
+                          </svg>
+                          Travel Doc: {passportNumber}
+                        </span>
+                      )}
+                      {hasValue(visaGrantNumber) && (
+                        <span className="and-meta-tag">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                            <path d="M14 2v6h6" />
+                            <path d="M8 13h8M8 17h5" />
+                          </svg>
+                          Grant No: {visaGrantNumber}
+                        </span>
+                      )}
+                      {hasValue(applicationId) && (
+                        <span className="and-meta-tag">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <circle cx="8" cy="12" r="2" />
+                            <path d="M14 10h4M14 14h4" />
+                          </svg>
+                          App ID: {applicationId}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1392,54 +1384,23 @@ function AndorraVerifyInner({
                 </div>
 
                 <div className="and-info-grid">
-                  <div className="and-info-box">
-                    <div className="and-info-label">Surname (Cognom)</div>
-                    <div className="and-info-value">
-                      {(surname || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">
-                      Given Name(s) (Nom(s) de pila)
-                    </div>
-                    <div className="and-info-value">
-                      {(givenNames || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">
-                      Date of Birth (Data de naixement)
-                    </div>
-                    <div className="and-info-value">{dateOfBirth || "-"}</div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">Sex (Sexe)</div>
-                    <div className="and-info-value">
-                      {(sex || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">
-                      Nationality (Nacionalitat)
-                    </div>
-                    <div className="and-info-value">
-                      {(recNationality || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">Travel Document Number</div>
-                    <div
-                      className="and-info-value"
-                      style={{ color: "#2563eb" }}
-                    >
-                      {passportNumber || "-"}
-                    </div>
-                  </div>
+                  {([
+                    ["Surname (Cognom)", surname.toUpperCase(), undefined],
+                    ["Given Name(s) (Nom(s) de pila)", givenNames.toUpperCase(), undefined],
+                    ["Date of Birth (Data de naixement)", dateOfBirth, undefined],
+                    ["Sex (Sexe)", sex.toUpperCase(), undefined],
+                    ["Nationality (Nacionalitat)", recNationality.toUpperCase(), undefined],
+                    ["Travel Document Number", passportNumber, "#2563eb"],
+                  ] as [string, string, string | undefined][])
+                    .filter(([, val]) => hasValue(val))
+                    .map(([lbl, val, color]) => (
+                      <div className="and-info-box" key={lbl}>
+                        <div className="and-info-label">{lbl}</div>
+                        <div className="and-info-value" style={color ? { color } : undefined}>
+                          {val}
+                        </div>
+                      </div>
+                    ))}
                 </div>
 
                 {/* APPLICATION & VISA AUTHORIZATION DETAILS */}
@@ -1460,75 +1421,26 @@ function AndorraVerifyInner({
                 </div>
 
                 <div className="and-info-grid">
-                  <div className="and-info-box">
-                    <div className="and-info-label">Application ID</div>
-                    <div className="and-info-value">{applicationId || "-"}</div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">Date of Application</div>
-                    <div className="and-info-value">
-                      {applicationDate || "-"}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">To Visit the Territory</div>
-                    <div className="and-info-value">
-                      {(toVisitTerritory || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">
-                      E-Visa Category &amp; Type
-                    </div>
-                    <div
-                      className="and-info-value"
-                      style={{ color: "#2563eb" }}
-                    >
-                      {visaCategoryType || "-"}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">E-Visa Grant Number</div>
-                    <div
-                      className="and-info-value"
-                      style={{ color: "#2563eb" }}
-                    >
-                      {visaGrantNumber || "-"}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">E-Visa Grant Date</div>
-                    <div className="and-info-value">{visaGrantDate || "-"}</div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">Employer (Empresari)</div>
-                    <div className="and-info-value">
-                      {(employerName || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">Category / Occupation</div>
-                    <div className="and-info-value">
-                      {(category || "-").toUpperCase()}
-                    </div>
-                  </div>
-
-                  <div className="and-info-box">
-                    <div className="and-info-label">E-Visa Validity Period</div>
-                    <div
-                      className="and-info-value"
-                      style={{ color: "#10b981" }}
-                    >
-                      {visaValidity || "-"}
-                    </div>
-                  </div>
+                  {([
+                    ["Application ID", applicationId, undefined],
+                    ["Date of Application", applicationDate, undefined],
+                    ["To Visit the Territory", toVisitTerritory.toUpperCase(), undefined],
+                    ["E-Visa Category & Type", visaCategoryType, "#2563eb"],
+                    ["E-Visa Grant Number", visaGrantNumber, "#2563eb"],
+                    ["E-Visa Grant Date", visaGrantDate, undefined],
+                    ["Employer (Empresari)", employerName.toUpperCase(), undefined],
+                    ["Category / Occupation", category.toUpperCase(), undefined],
+                    ["E-Visa Validity Period", visaValidity, "#10b981"],
+                  ] as [string, string, string | undefined][])
+                    .filter(([, val]) => hasValue(val))
+                    .map(([lbl, val, color]) => (
+                      <div className="and-info-box" key={lbl}>
+                        <div className="and-info-label">{lbl}</div>
+                        <div className="and-info-value" style={color ? { color } : undefined}>
+                          {val}
+                        </div>
+                      </div>
+                    ))}
                 </div>
 
                 {/* VERIFICATION QR CODE ROW */}

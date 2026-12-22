@@ -1,0 +1,8 @@
+/* OVSS Email — Reviews grid: mobile styles */
+@media only screen and (max-width: 560px) {
+  .rv-outer { padding: 0 16px !important; }
+  .rv-grid { max-width: 100% !important; }
+  .rv-col { display: block !important; max-width: 100% !important; }
+  .rv-col-3 { padding-bottom: 12px !important; }
+  .rv-gap { display: none !important; }
+}

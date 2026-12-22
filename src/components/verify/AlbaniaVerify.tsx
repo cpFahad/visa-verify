@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { hasValue } from "@/lib/field-utils";
 import { useSearchParams } from "next/navigation";
 
 interface VerifyRecord {
@@ -647,14 +648,14 @@ function AlbaniaVerifyInner({ categorySlug = "albania" }: { categorySlug?: strin
 
                 <section className="alb-right-panel">
                   <div className="alb-details-grid">
-                    {visaFields.map(([label, value]) => (
-                      <div className="alb-detail" key={label}>
-                        <span className="alb-detail-label">{label}</span>
-                        <span className="alb-detail-value">
-                          {value && value.trim() !== "" ? value : "-"}
-                        </span>
-                      </div>
-                    ))}
+                    {visaFields
+                      .filter(([, value]) => hasValue(value))
+                      .map(([label, value]) => (
+                        <div className="alb-detail" key={label}>
+                          <span className="alb-detail-label">{label}</span>
+                          <span className="alb-detail-value">{value}</span>
+                        </div>
+                      ))}
                   </div>
                 </section>
               </div>
@@ -673,28 +674,28 @@ function AlbaniaVerifyInner({ categorySlug = "albania" }: { categorySlug?: strin
                   {fmtDateShort(pick(record, ["expireDate"], ["deri_until", "validUntil", "valid_until"]))}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "28%", left: "38%" }}>
-                  {pick(record, ["visaType"], ["visaType", "visa_type"]) || "-"}
+                  {pick(record, ["visaType"], ["visaType", "visa_type"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "29%", left: "61%" }}>
-                  {pick(record, [], ["entries", "ofEntry"]) || "-"}
+                  {pick(record, [], ["entries", "ofEntry"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "29%", right: "10%" }}>
-                  {pick(record, [], ["duration", "durationOfStay", "validityDays"]) || "-"}
+                  {pick(record, [], ["duration", "durationOfStay", "validityDays"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "35%", left: "38%" }}>
-                  {pick(record, [], ["place_of_issue", "issued_in", "issuedIn"]) || "-"}
+                  {pick(record, [], ["place_of_issue", "issued_in", "issuedIn"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "13%", left: "39%", fontSize: 16 }}>
-                  {pick(record, [], ["valable_pour", "valableName", "valable_name"]) || "-"}
+                  {pick(record, [], ["valable_pour", "valableName", "valable_name"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "2%", right: "2%", fontSize: 22 }}>
-                  {boxNumber || "-"}
+                  {boxNumber}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "45%", left: "67%" }}>
-                  {pick(record, ["passportNumber"], ["passport", "passportNumber", "passport_number"]) || "-"}
+                  {pick(record, ["passportNumber"], ["passport", "passportNumber", "passport_number"])}
                 </div>
                 <div className="alb-pv-overlay" style={{ top: "52%", left: "40%", fontSize: 18 }}>
-                  {pick(record, ["fullName"], ["surname", "name", "full_name"]) || "-"}
+                  {pick(record, ["fullName"], ["surname", "name", "full_name"])}
                 </div>
                 {applicantImageUrl && (
                   /* eslint-disable-next-line @next/next/no-img-element */
@@ -713,7 +714,7 @@ function AlbaniaVerifyInner({ categorySlug = "albania" }: { categorySlug?: strin
                   />
                 )}
                 <div className="alb-pv-overlay" style={{ top: "60%", left: "38%", fontSize: 16 }}>
-                  {pick(record, [], ["remarksText", "remarks"]) || "-"}
+                  {pick(record, [], ["remarksText", "remarks"])}
                 </div>
                 <div className="alb-pv-footer-code" style={{ bottom: "20%" }}>
                   {pick(record, [], ["footerCode1", "ref_line1"])}

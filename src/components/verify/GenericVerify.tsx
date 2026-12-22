@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { hasValue } from "@/lib/field-utils";
 import { useSearchParams } from "next/navigation";
 
 interface VerifyRecord {
@@ -135,13 +136,19 @@ function GenericVerifyInner({
                   <div className="font-bold text-emerald-800">
                     Status: {record.status || "Valid"}
                   </div>
-                  <div><strong>Full Name:</strong> {record.fullName || "—"}</div>
-                  <div><strong>Passport No:</strong> {record.passportNumber || "—"}</div>
-                  <div><strong>Document No:</strong> {record.visaNumber || record.refNumber || "—"}</div>
-                  <div><strong>Nationality:</strong> {record.nationality || "—"}</div>
-                  <div><strong>Type:</strong> {record.visaType || "—"}</div>
-                  <div><strong>Issue Date:</strong> {record.issueDate || "—"}</div>
-                  <div><strong>Expiry Date:</strong> {record.expireDate || "—"}</div>
+                  {([
+                    ["Full Name", record.fullName],
+                    ["Passport No", record.passportNumber],
+                    ["Document No", record.visaNumber || record.refNumber],
+                    ["Nationality", record.nationality],
+                    ["Type", record.visaType],
+                    ["Issue Date", record.issueDate],
+                    ["Expiry Date", record.expireDate],
+                  ] as [string, string | undefined][])
+                    .filter(([, v]) => hasValue(v))
+                    .map(([lbl, v]) => (
+                      <div key={lbl}><strong>{lbl}:</strong> {v}</div>
+                    ))}
                 </div>
                 {record.applicantImage?.url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
