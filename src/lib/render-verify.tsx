@@ -30,6 +30,7 @@ import { MoldovaVerify } from "@/components/verify/MoldovaVerify";
 import { MoldovaProbasiVerify } from "@/components/verify/MoldovaProbasiVerify";
 import { MontenegroVerify } from "@/components/verify/MontenegroVerify";
 import { MoroccoVerify } from "@/components/verify/MoroccoVerify";
+import { NewZealandVerify } from "@/components/verify/NewZealandVerify";
 import { NorwayVerify } from "@/components/verify/NorwayVerify";
 import { PortugalVerify } from "@/components/verify/PortugalVerify";
 import { RomaniaVerify } from "@/components/verify/RomaniaVerify";
@@ -73,6 +74,7 @@ const SLUG_TO_TEMPLATE: Record<string, string> = {
   "invitation-moldova": "moldova-probasi",
   montenegro: "montenegro",
   morocco: "morocco",
+  newzealand: "newzealand",
   norway: "norway",
   portugal: "portugal",
   romania: "romania",
@@ -155,6 +157,8 @@ export function renderVerifyForDomain(matched: ResolvedDomain) {
       return <MontenegroVerify categorySlug={matched.categorySlug} />;
     case "morocco":
       return <MoroccoVerify categorySlug={matched.categorySlug} />;
+    case "newzealand":
+      return <NewZealandVerify categorySlug={matched.categorySlug} />;
     case "norway":
       return <NorwayVerify categorySlug={matched.categorySlug} />;
     case "portugal":

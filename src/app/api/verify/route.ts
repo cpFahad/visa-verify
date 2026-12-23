@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { getServiceByKey, type VerifyServiceKey } from "@/config/domains";
 import { resolveDomainByHost } from "@/lib/domains-db";
+import { getNzSessionUser } from "@/lib/newzealand/auth";
+import { getBmetSessionUser } from "@/lib/bmet/auth";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -27,20 +29,61 @@ export async function GET(req: Request) {
   const nationality = (searchParams.get("nationality") || "").trim();
   const id = (searchParams.get("id") || "").trim();
 
-  // Resolve categorySlug from host mapping in MongoDB first (most secure),
-  // falling back to explicit ?category= or ?service= for local preview routes.
+  // Resolve categorySlug from host mapping in MongoDB on live custom domains.
+  // On local preview hosts (e.g. localhost:3001/verify/portugal), honor an
+  // explicit ?category= param so visiting another /verify/<slug> route works
+  // even when the local host is mapped to a different category in Domains Manager.
   const host =
     req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+  const hostOnly = host.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+  const isLocalHost =
+    hostOnly === "localhost" ||
+    hostOnly === "127.0.0.1" ||
+    hostOnly === "0.0.0.0" ||
+    hostOnly.endsWith(".local") ||
+    hostOnly.endsWith(".localhost");
   const hostMatch = await resolveDomainByHost(host);
   const service = serviceKey ? getServiceByKey(serviceKey) : undefined;
-  const categorySlug =
-    hostMatch?.categorySlug || categoryParam || service?.categorySlug || "";
+  const preferExplicitCategory =
+    Boolean(categoryParam) &&
+    (isLocalHost || hostMatch?.environment === "local");
+  const categorySlug = preferExplicitCategory
+    ? categoryParam
+    : hostMatch?.categorySlug || categoryParam || service?.categorySlug || "";
 
   if (!categorySlug) {
     return NextResponse.json(
       { ok: false, message: "Domain is not mapped to any visa category." },
       { status: 400 }
     );
+  }
+
+  if (categorySlug === "newzealand") {
+    const nzUser = await getNzSessionUser();
+    if (!nzUser) {
+      return NextResponse.json(
+        {
+          ok: false,
+          requireLogin: true,
+          message: "Please log in with RealMe to check New Zealand visa records.",
+        },
+        { status: 401 }
+      );
+    }
+  }
+
+  if (categorySlug === "bmet-card") {
+    const bmetUser = await getBmetSessionUser();
+    if (!bmetUser) {
+      return NextResponse.json(
+        {
+          ok: false,
+          requireLogin: true,
+          message: "Please sign in to Bmetseba to check BMET clearance records.",
+        },
+        { status: 401 }
+      );
+    }
   }
 
   if (!id && !passport && !visaNumber && !keyword && !vln) {
@@ -130,6 +173,9 @@ export async function GET(req: Request) {
             { "extraData.reference_no": rxKey },
             { "extraData.visa_number": rxKey },
             { "extraData.travel_doc_no": rxKey },
+            { "extraData.nzetaReferenceNumber": rxKey },
+            { "extraData.visaApplicationReference": rxKey },
+            { "extraData.clientNumber": rxKey },
             { "extraData.referenceNumber": rxKey },
             { "extraData.basicApprovalRef": rxKey },
             { "extraData.licenseVDRRef": rxKey },
@@ -165,6 +211,9 @@ export async function GET(req: Request) {
             { "extraData.reference_no": rx },
             { "extraData.visa_number": rx },
             { "extraData.travel_doc_no": rx },
+            { "extraData.nzetaReferenceNumber": rx },
+            { "extraData.visaApplicationReference": rx },
+            { "extraData.clientNumber": rx },
             { "extraData.referenceNumber": rx },
             { "extraData.basicApprovalRef": rx },
             { "extraData.licenseVDRRef": rx },

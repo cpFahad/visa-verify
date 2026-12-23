@@ -51,7 +51,7 @@ npm run dev
 - Fiji Permit Validation V2: http://localhost:3000/verify/fiji-immi2
 - Italy Visa: http://localhost:3000/verify/italy
 - Jordan e-Visa: http://localhost:3000/verify/jordan
-- Kyrgyzstan Uniform Permit: http://localhost:3000/verify/kyrgyzstan
+- Kyrgyzstan Uniform Permit: http://localhost:3000/verify/kyrgyzstan (modular `kg` project: `/qr/printStatusQr2`, `/qr/printStatusQr2/[token]`, `/qr/mc-verify`, `/qr/ss-verify`, `.php` aliases, `/api/kg/public-pdf`, `/api/kg/qr-link`)
 - Kuwait e-Visa: http://localhost:3000/verify/kuwait
 - North Macedonia Visa: http://localhost:3000/verify/macedonia
 - Malaysia eVISA: http://localhost:3000/verify/malaysia
@@ -62,6 +62,7 @@ npm run dev
 - eVisa Moldova Check Portal: http://localhost:3000/verify/moldova-probasi
 - Montenegro eVisa: http://localhost:3000/verify/montenegro
 - Morocco eVisa (VisaHQ): http://localhost:3000/verify/morocco
+- New Zealand Immigration (`zn`): http://localhost:3000/verify/newzealand (landing + `/check-status.php` + 4-page A4 `/verified-visa.php`)
 - Kingdom of Norway Visa: http://localhost:3000/verify/norway
 - Republic of Portugal Visa: http://localhost:3000/verify/portugal
 - Romania Visa Sticker Check: http://localhost:3000/verify/romania
@@ -69,7 +70,7 @@ npm run dev
 - Social Security Pre-Permit: http://localhost:3000/verify/social-security
 - Thailand e-Visa: http://localhost:3000/verify/thai-evisa
 - Transguard Offer Letter: http://localhost:3000/verify/transguard
-- US-Bangla Airlines e-Ticket: http://localhost:3000/verify/us-bangla
+- US-Bangla Airlines e-Ticket: http://localhost:3000/verify/us-bangla (full `us-bangla/` portal: landing + `login.php`/`register.php` via `ub-users` + 2-page A4 `verified-ticket.php`)
 
 ## 3. Deploy to Vercel
 1. Push `visaguro-verify` to GitHub (or run `npx vercel`).
@@ -78,6 +79,22 @@ npm run dev
 4. Update those exact domains in **`src/config/domains.ts`** and redeploy.
 5. Each domain will automatically open its own verify page without changing the URL in the browser.
 
+
+## 4. Modular Kyrgyzstan (`kg`) Project Structure
+The Kyrgyzstan portal mirrors the multi-file `kg/` PHP project inside `visaguro-verify`:
+
+- `src/lib/kyrgyzstan/public-qr.ts` — HMAC-SHA256 signed QR payload & `base64url` token utilities (`KG_QR_SECRET` or fallback `JWT_SECRET`, optional `KG_QR_TTL_SECONDS`)
+- `src/lib/kyrgyzstan/format.ts` — shared types, date formatting, photo URL, and validity resolvers
+- `src/lib/kyrgyzstan/public-data.ts` — MongoDB `visarecords` resolver (supports signed `token`, signed `id+exp+sig`, unsigned `id`, and search `q`)
+- `src/components/kyrgyzstan/KyrgyzstanLanding.tsx` — `e-gov.com.kg Public PDF Service` landing & quick search
+- `src/components/kyrgyzstan/KyrgyzstanPermitPdf.tsx` — A4 Uniform Permit sheet with QR code and Print/Save PDF
+- `src/components/kyrgyzstan/KyrgyzstanMcVerifyCard.tsx` — Malaysia-Colling VDR verification card (`mc-verify`)
+- `src/components/kyrgyzstan/KyrgyzstanSsVerifyCard.tsx` — Social Security Pre-Permit card (`ss-verify`)
+- `src/components/verify/KyrgyzstanVerify.tsx` — entry component combining landing + permit sheet
+- Routes: `/verify/kyrgyzstan`, `/qr/printStatusQr2`, `/qr/printStatusQr2/[token]`, `/qr/mc-verify`, `/qr/ss-verify` (plus `.php` aliases via `[...path]/page.tsx`)
+- APIs: `/api/kg/public-pdf`, `/api/kg/qr-link`
+
+> Optional env vars in Vercel / `.env.local`: `KG_QR_SECRET` (or reuse `JWT_SECRET`) enables HMAC-signed QR URLs; `KG_QR_TTL_SECONDS` sets token expiry (default 1 year).
 
 albania (✅ visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
@@ -148,7 +165,7 @@ italy-verification copy (⚠️ কপি/ব্যাকআপ — italy-verifi
 jordan (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-kg (Kyrgyzstan) (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
+kg (Kyrgyzstan) (✅ Completed — `visaguro-verify`-তে পূর্ণাঙ্গ মাল্টি-ফাইল `kg` প্রজেক্ট, QR টোকেন, `printStatusQr2`, `mc-verify`, `ss-verify` ও `.php` অ্যালিয়াসসহ তৈরি করা হয়েছে)
 
   
 kuite-verify (Kuwait) (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
@@ -190,6 +207,9 @@ montenegro-verification (✅ Completed — visaguro-verify-তে হুবহ�
 morocco (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
+zn (New Zealand Immigration) (✅ Completed — `visaguro-verify`-তে `/verify/newzealand` ল্যান্ডিং, RealMe `login.php`, `register.php` (`us-user` MongoDB কালেকশন), লগইন-সুরক্ষিত `check-status.php` এবং ৪-পেজ A4 `verified-visa.php` হুবহু ডিজাইন করা হয়েছে)
+
+  
 norway (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
@@ -223,4 +243,4 @@ thaievisa (✅ Completed — visaguro-verify-তে হুবহু ডিজা
 transguard (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
 
   
-us-bangla (✅ Completed — visaguro-verify-তে হুবহু ডিজাইন করা হয়েছে)
+us-bangla (✅ Completed — `visaguro-verify`-তে `/verify/us-bangla` পূর্ণাঙ্গ ল্যান্ডিং, `login.php`, `register.php` (`ub-users` কালেকশন) এবং ২-পেজ A4 `verified-ticket.php` হুবহু ডিজাইন করা হয়েছে)

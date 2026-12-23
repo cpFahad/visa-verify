@@ -39,6 +39,7 @@ export type VerifyServiceKey =
   | "moldova-probasi"
   | "montenegro"
   | "morocco"
+  | "newzealand"
   | "norway"
   | "portugal"
   | "romania"
@@ -277,6 +278,13 @@ export const DOMAIN_SERVICES: DomainServiceConfig[] = [
     categorySlug: "morocco",
     title: "Morocco eVisa Verification",
     route: "/verify/morocco",
+  },
+  {
+    key: "newzealand",
+    domain: "newzealand-verify.example.com",
+    categorySlug: "newzealand",
+    title: "New Zealand Immigration Verify",
+    route: "/verify/newzealand",
   },
   {
     key: "norway",
